@@ -1,0 +1,32 @@
+# Runtime
+runs/
+*.pyc
+__pycache__/
+*.egg-info/
+dist/
+build/
+
+# Environment
+.venv/
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+docs/.obsidian/
+
+# Local tooling
+.ruff_cache/
+.sisyphus/
+
+# Test
+.pytest_cache/
+.coverage
+htmlcov/

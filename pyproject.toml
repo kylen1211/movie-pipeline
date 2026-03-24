@@ -1,0 +1,40 @@
+[project]
+name = "movie-pipeline"
+version = "0.1.0"
+description = "Automated movie commentary video pipeline"
+requires-python = ">=3.11"
+dependencies = [
+    "jsonschema>=4.20.0",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.5.0",
+]
+tts = [
+    "edge-tts>=6.1.0",
+]
+analysis = [
+    "scenedetect>=0.6.4",
+    "faster-whisper>=1.0.0",
+    "opencv-python>=4.8.0",
+    "Pillow>=10.0.0",
+]
+
+[project.scripts]
+jobctl = "movie_pipeline.jobctl.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["movie_pipeline*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
