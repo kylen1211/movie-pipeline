@@ -1,0 +1,31 @@
+gate_id: G-Produce
+stage: P3
+type: soft
+description: "音频制作质检门禁"
+
+sources:
+  13-result:
+    module: "13-audio-design"
+    file: "result.json"
+
+checks:
+  - id: audio_ok
+    description: "音频模块执行成功"
+    source: 13-result
+    path: "ok"
+    op: eq
+    expect: true
+
+  - id: loudness_lufs
+    description: "响度 -16 ~ -12 LUFS"
+    source: 13-result
+    path: "metrics.measured_lufs"
+    op: between
+    expect: [-16.0, -12.0]
+
+  - id: true_peak
+    description: "True Peak <= -1.0 dBTP"
+    source: 13-result
+    path: "metrics.measured_tp_dbtp"
+    op: lte
+    expect: -1.0

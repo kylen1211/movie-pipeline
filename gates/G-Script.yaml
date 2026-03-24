@@ -1,0 +1,149 @@
+gate_id: G-Script
+stage: P2
+type: hard
+description: "脚本质检门禁"
+
+sources:
+  05-result:
+    module: "05-narrative-perspective"
+    file: "result.json"
+  06-result:
+    module: "06-beat-structure"
+    file: "result.json"
+  08-result:
+    module: "08-scriptwriting"
+    file: "result.json"
+
+checks:
+  # --- 05-narrative-perspective checks ---
+  - id: narrative_ok
+    description: "叙事视角模块执行成功"
+    source: 05-result
+    path: "ok"
+    op: eq
+    expect: true
+
+  - id: narrative_validation
+    description: "叙事视角内容验证通过（对白稀疏片降级，待类型分流后收紧）"
+    source: 05-result
+    path: "metrics.validation_passed"
+    op: eq
+    expect: true
+
+  - id: narrative_review
+    description: "叙事视角无需人工审核（对白稀疏片降级，待类型分流后收紧）"
+    source: 05-result
+    path: "metrics.needs_review"
+    op: eq
+    expect: false
+
+  # --- 05-narrative beat_marker binding check ---
+  - id: beat_marker_binding_ratio
+    description: "beat_marker sequence_id 绑定率 >= 80%（确保叙事锚点与场景索引正确关联）"
+    source: 05-result
+    path: "metrics.beat_marker_binding_ratio"
+    op: gte
+    expect: 0.8
+
+  # --- 06-beat-structure checks ---
+  - id: beat_ok
+    description: "节拍结构模块执行成功"
+    source: 06-result
+    path: "ok"
+    op: eq
+    expect: true
+
+  - id: segment_goal_placeholder_ratio
+    description: "segment_goal 占位符比率必须为 0（所有章节目标必须来自语义数据，不允许 [auto-generated]/[fallback]）"
+    source: 06-result
+    path: "metrics.segment_goal_placeholder_ratio"
+    op: eq
+    expect: 0
+
+  - id: beat_foreshadow
+    description: "前后呼应至少 1 对（题材敏感，先 warn）"
+    source: 06-result
+    path: "metrics.foreshadow_payoff_pairs_count"
+    op: gte
+    expect: 1
+    severity: warn
+
+  - id: beat_review
+    description: "节拍结构无需人工审核（对白稀疏片降级，待类型分流后收紧）"
+    source: 06-result
+    path: "metrics.needs_review"
+    op: eq
+    expect: false
+
+  # --- 08-scriptwriting checks ---
+  - id: module_ok
+    description: "脚本模块执行成功"
+    source: 08-result
+    path: "ok"
+    op: eq
+    expect: true
+
+  - id: qc_overall
+    description: "QC 总体结果通过"
+    source: 08-result
+    path: "metrics.consistency_check_passed"
+    op: eq
+    expect: true
+
+  - id: segment_count
+    description: "段落数 >= 2"
+    source: 08-result
+    path: "metrics.total_segments"
+    op: gte
+    expect: 2
+
+  - id: words_deviation
+    description: "文本量偏差在 ±15% 以内（语言感知：en=words, zh=chars）"
+    source: 08-result
+    path: "metrics.words_deviation_pct"
+    op: between
+    expect: [-15.0, 15.0]
+
+  - id: total_text_units
+    description: "总文本单位数在合理范围（en: 400-2000 words, zh: 600-3000 chars）"
+    source: 08-result
+    path: "metrics.total_text_units"
+    op: between
+    expect: [400, 3000]
+
+  - id: compression_ratio_profile
+    description: "压缩比位于 content_profile 的保守区间内"
+    source: 08-result
+    path: "metrics.compression_ratio_ok"
+    op: eq
+    expect: true
+
+  # --- 08 V0.2.3 导演模式新增 checks ---
+  - id: planned_shots_exist
+    description: "每段至少 1 个 planned_shot"
+    source: 08-result
+    path: "metrics.min_planned_shots_per_segment"
+    op: gte
+    expect: 1
+
+  - id: pacing_intent_exist
+    description: "每段都有 pacing_intent"
+    source: 08-result
+    path: "metrics.segments_with_pacing_intent_pct"
+    op: gte
+    expect: 100.0
+
+  - id: duration_budget_total
+    description: "总时长预算合理 (180-600s)"
+    source: 08-result
+    path: "metrics.total_duration_budget_sec"
+    op: between
+    expect: [180, 600]
+
+  - id: planned_shots_sequence_valid
+    description: "planned_shot 的 sequence_id 引用全部合法"
+    source: 08-result
+    path: "metrics.planned_shots_invalid_sequence_pct"
+    op: eq
+    expect: 0
+    severity: warn

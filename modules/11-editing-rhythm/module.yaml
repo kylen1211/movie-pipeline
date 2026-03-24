@@ -1,0 +1,19 @@
+name: 11-editing-rhythm
+version: 0.1.0
+stage: P3
+type: cli
+description: 剪辑节奏编排（确定性算法：段落对齐 + 镜头选取 + 时间线布局 + 节奏调整 + 分段锚定 + 转场分配 + EDL 校验）
+runtime: local
+dependencies:
+  external: []
+  python: []
+inputs:
+  - role: voiceover_timestamps
+  - role: script_segments
+  - role: scene_index
+  - role: proxy_video
+  - role: beat_sheet
+  - role: shot_plan
+outputs:
+  - role: edl_timeline
+  - role: rhythm_report

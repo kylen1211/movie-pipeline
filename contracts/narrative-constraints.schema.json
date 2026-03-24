@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "narrative-constraints",
+  "description": "叙事约束文档 — ⑤ 叙事视角模块核心产出",
+  "type": "object",
+  "required": [
+    "schema_version", "template_id", "template_name",
+    "claim", "hook_type", "tension_source", "climax_positioning",
+    "closing_callback", "person", "catchphrases", "forbidden_topics",
+    "humor_density_cap", "spoiler_strategy", "beat_markers",
+    "needs_review", "generation_metadata"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "template_id": { "type": "string", "minLength": 1 },
+    "template_name": { "type": "string", "minLength": 1 },
+    "claim": { "type": "string", "minLength": 20 },
+    "hook_type": {
+      "type": "string",
+      "enum": ["provocative_question", "shocking_stat", "in_medias_res", "contrast", "countdown_start"]
+    },
+    "tension_source": {
+      "type": "string",
+      "enum": [
+        "cumulative_cost", "time_pressure", "survival_stakes", "tactical_complexity",
+        "system_cascade", "moral_dilemma", "villain_threat", "mystery_rules",
+        "group_dynamics", "character_flaw", "ironic_gap"
+      ]
+    },
+    "climax_positioning": {
+      "type": "string",
+      "enum": [
+        "final_sacrifice", "deadline_moment", "last_stand", "mission_complete",
+        "total_collapse", "impossible_choice", "villain_checkmate", "rules_revealed",
+        "trust_break", "transformation", "ultimate_roast"
+      ]
+    },
+    "closing_callback": {
+      "type": "string",
+      "enum": [
+        "ironic_echo", "cost_tally", "survival_verdict", "mission_debrief",
+        "system_warning", "moral_verdict", "villain_legacy", "rules_reminder",
+        "group_fate", "growth_reflection", "cynical_punchline"
+      ]
+    },
+    "person": {
+      "type": "string",
+      "enum": ["first_person", "third_neutral", "third_sardonic"]
+    },
+    "catchphrases": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 50 },
+      "maxItems": 3
+    },
+    "forbidden_topics": {
+      "type": "array",
+      "items": { "type": "string" },
+      "maxItems": 10
+    },
+    "humor_density_cap": { "type": "integer", "minimum": 0, "maximum": 5 },
+    "spoiler_strategy": {
+      "type": "string",
+      "enum": ["full_reveal", "hint_only", "no_spoiler"]
+    },
+    "beat_markers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["beat_type", "intent", "emotion_tag"],
+        "properties": {
+          "beat_type": {
+            "type": "string",
+            "enum": ["hook", "escalation", "climax", "reveal", "payoff", "close"]
+          },
+          "sequence_id": { "type": ["string", "null"] },
+          "time_range": {
+            "type": ["object", "null"],
+            "properties": {
+              "start": { "type": "number", "minimum": 0 },
+              "end": { "type": "number", "minimum": 0 }
+            }
+          },
+          "intent": { "type": "string", "minLength": 10 },
+          "emotion_tag": {
+            "type": "string",
+            "enum": ["tension", "humor", "sadness", "calm", "climax"]
+          }
+        }
+      },
+      "minItems": 3,
+      "maxItems": 7
+    },
+    "needs_review": { "type": "boolean" },
+    "generation_metadata": {
+      "type": "object",
+      "required": ["model_id", "prompt_hash", "output_schema_hash", "params_hash"],
+      "properties": {
+        "model_id": { "type": "string" },
+        "prompt_hash": { "type": "string" },
+        "output_schema_hash": { "type": "string" },
+        "params_hash": { "type": "string" }
+      }
+    }
+  },
+  "additionalProperties": false
+}

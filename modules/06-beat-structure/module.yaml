@@ -1,0 +1,18 @@
+name: 06-beat-structure
+version: 0.1.0
+stage: P2
+type: prompt
+description: 节拍结构生成（LLM 推理 + Python 规则校验 + 确定性配方映射）
+runtime: local
+dependencies:
+  external: []
+  python: []
+inputs:
+  - role: narrative_constraints
+  - role: scene_index
+  - role: media_metadata
+  - role: movie_outline
+  - role: text_control_profile
+outputs:
+  - role: beat_sheet
+  - role: generation_log

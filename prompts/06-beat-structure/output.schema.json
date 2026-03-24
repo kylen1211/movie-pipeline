@@ -1,0 +1,117 @@
+{
+  "type": "object",
+  "required": [
+    "chapters",
+    "foreshadow_payoff_pairs"
+  ],
+  "properties": {
+    "chapters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "chapter_id",
+          "chapter_label",
+          "section",
+          "target_duration_sec",
+          "target_words",
+          "segment_goal",
+          "beat_marker_refs",
+          "foreshadow_payoff",
+          "chapter_tags",
+          "emotion_arc"
+        ],
+        "properties": {
+          "chapter_id": {
+            "type": "string",
+            "pattern": "^ch_[0-9]{3}$"
+          },
+          "chapter_label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section": {
+            "type": "string",
+            "enum": [
+              "hook", "setup", "escalation", "reveal", "closing",
+              "confrontation", "resolution",
+              "clues", "misdirection", "aftermath"
+            ]
+          },
+          "target_duration_sec": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "target_words": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "segment_goal": {
+            "type": "string",
+            "minLength": 15
+          },
+          "sequence_id_range": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "time_range": {
+            "type": ["object", "null"],
+            "properties": {
+              "start": { "type": "number", "minimum": 0 },
+              "end": { "type": "number", "minimum": 0 }
+            }
+          },
+          "beat_marker_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["hook", "escalation", "climax", "reveal", "payoff", "close"]
+            }
+          },
+          "foreshadow_payoff": {
+            "type": ["object", "null"],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": ["foreshadow", "payoff"]
+              },
+              "pair_id": {
+                "type": "string",
+                "pattern": "^fp_[0-9]{3}$"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": ["type", "pair_id", "description"]
+          },
+          "chapter_tags": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string" }
+          },
+          "emotion_arc": {
+            "type": "string",
+            "enum": ["tension", "humor", "sadness", "calm", "climax", "awe"]
+          }
+        }
+      }
+    },
+    "foreshadow_payoff_pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["pair_id", "foreshadow_chapter_id", "payoff_chapter_id", "description"],
+        "properties": {
+          "pair_id": { "type": "string", "pattern": "^fp_[0-9]{3}$" },
+          "foreshadow_chapter_id": { "type": "string" },
+          "payoff_chapter_id": { "type": "string" },
+          "description": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

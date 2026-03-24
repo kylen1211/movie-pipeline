@@ -1,0 +1,94 @@
+gate_id: G-Analysis
+stage: P1
+type: hard
+description: "分析阶段质检门禁"
+
+sources:
+  03-result:
+    module: "03-note-taking"
+    file: "result.json"
+  04-result:
+    module: "04-content-classifier"
+    file: "result.json"
+
+checks:
+  - id: output_valid
+    description: "模块产出有效（shot_count >= 1，兼容 degradable 降级）"
+    source: 03-result
+    path: "metrics.shot_count"
+    op: gte
+    expect: 1
+
+  - id: scene_count
+    description: "场景数 >= 3"
+    source: 03-result
+    path: "metrics.sequence_count"
+    op: gte
+    expect: 3
+
+  - id: asr_minimum
+    description: "ASR 覆盖率 >= 15%（绝对下限，对白稀疏片也应达到）"
+    source: 03-result
+    path: "metrics.asr_coverage_ratio"
+    op: gte
+    expect: 0.15
+
+  - id: asr_coverage
+    description: "ASR 覆盖率达到 profile 质量线（默认 >= 40%，accepted_sparse_asr 样本可由 override 对齐到最低可用线）"
+    source: 03-result
+    path: "metrics.asr_coverage_ratio"
+    op: gte
+    expect: 0.40
+    severity: warn
+
+  - id: asr_quality
+    description: "ASR 覆盖率达到 profile 高质量线（默认 >= 60%，accepted_sparse_asr 样本可由 override 对齐到最低可用线）"
+    source: 03-result
+    path: "metrics.asr_coverage_ratio"
+    op: gte
+    expect: 0.60
+    severity: warn
+
+  - id: semantic_label_coverage_floor
+    description: "Stage 5 语义标注覆盖率 > 0（至少有部分序列被标注，全空则灾难性失败）"
+    source: 03-result
+    path: "metrics.sequence_narrative_label_coverage"
+    op: gt
+    expect: 0
+
+  - id: semantic_label_coverage_warn
+    description: "语义标注覆盖率 >= 50%（低于此值触发警告）"
+    source: 03-result
+    path: "metrics.sequence_narrative_label_coverage"
+    op: gte
+    expect: 0.5
+    severity: warn
+
+  - id: summary_coverage_warn
+    description: "摘要覆盖率 >= 50%（低于此值触发警告）"
+    source: 03-result
+    path: "metrics.sequence_summary_coverage"
+    op: gte
+    expect: 0.5
+    severity: warn
+
+  - id: content_profile_generated
+    description: "内容分类模块成功输出 profile"
+    source: 04-result
+    path: "ok"
+    op: eq
+    expect: true
+
+  - id: content_type_present
+    description: "分类结果存在"
+    source: 04-result
+    path: "metrics.content_type"
+    op: exists
+    expect: null
+
+  - id: content_profile_file_exists
+    description: "content_profile.json 已生成"
+    source: $filesystem
+    path: "04-content-classifier/content_profile.json"
+    op: exists
+    expect: null

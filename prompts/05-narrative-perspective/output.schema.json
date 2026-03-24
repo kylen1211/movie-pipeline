@@ -1,0 +1,86 @@
+{
+  "type": "object",
+  "required": [
+    "claim", "hook_type", "tension_source", "climax_positioning",
+    "closing_callback", "person", "catchphrases", "forbidden_topics",
+    "humor_density_cap", "spoiler_strategy", "beat_markers"
+  ],
+  "properties": {
+    "claim": { "type": "string", "minLength": 20 },
+    "hook_type": {
+      "type": "string",
+      "enum": ["provocative_question", "shocking_stat", "in_medias_res", "contrast", "countdown_start"]
+    },
+    "tension_source": {
+      "type": "string",
+      "enum": [
+        "cumulative_cost", "time_pressure", "survival_stakes", "tactical_complexity",
+        "system_cascade", "moral_dilemma", "villain_threat", "mystery_rules",
+        "group_dynamics", "character_flaw", "ironic_gap"
+      ]
+    },
+    "climax_positioning": {
+      "type": "string",
+      "enum": [
+        "final_sacrifice", "deadline_moment", "last_stand", "mission_complete",
+        "total_collapse", "impossible_choice", "villain_checkmate", "rules_revealed",
+        "trust_break", "transformation", "ultimate_roast"
+      ]
+    },
+    "closing_callback": {
+      "type": "string",
+      "enum": [
+        "ironic_echo", "cost_tally", "survival_verdict", "mission_debrief",
+        "system_warning", "moral_verdict", "villain_legacy", "rules_reminder",
+        "group_fate", "growth_reflection", "cynical_punchline"
+      ]
+    },
+    "person": {
+      "type": "string",
+      "enum": ["first_person", "third_neutral", "third_sardonic"]
+    },
+    "catchphrases": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 50 },
+      "maxItems": 3
+    },
+    "forbidden_topics": {
+      "type": "array",
+      "items": { "type": "string" },
+      "maxItems": 10
+    },
+    "humor_density_cap": { "type": "integer", "minimum": 0, "maximum": 5 },
+    "spoiler_strategy": {
+      "type": "string",
+      "enum": ["full_reveal", "hint_only", "no_spoiler"]
+    },
+    "beat_markers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["beat_type", "intent", "emotion_tag"],
+        "properties": {
+          "beat_type": {
+            "type": "string",
+            "enum": ["hook", "escalation", "climax", "reveal", "payoff", "close"]
+          },
+          "sequence_id": { "type": ["string", "null"] },
+          "time_range": {
+            "type": ["object", "null"],
+            "properties": {
+              "start": { "type": "number", "minimum": 0 },
+              "end": { "type": "number", "minimum": 0 }
+            }
+          },
+          "intent": { "type": "string", "minLength": 10 },
+          "emotion_tag": {
+            "type": "string",
+            "enum": ["tension", "humor", "sadness", "calm", "climax"]
+          }
+        }
+      },
+      "minItems": 3,
+      "maxItems": 7
+    }
+  }
+}

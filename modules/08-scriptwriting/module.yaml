@@ -1,0 +1,24 @@
+name: 08-scriptwriting
+version: 0.1.0
+stage: P2
+type: prompt
+description: Segmented scriptwriting (LLM generation + Python QC)
+runtime: local
+dependencies:
+  external: []
+  python: []
+inputs:
+  - role: media_metadata
+  - role: movie_outline
+  - role: beat_sheet
+  - role: text_control_profile
+  - role: narrative_constraints
+    optional: true
+  - role: emotion_plan
+    optional: true
+  - role: knowledge_base
+    optional: true
+outputs:
+  - role: script_segments
+  - role: script_plain
+  - role: generation_log

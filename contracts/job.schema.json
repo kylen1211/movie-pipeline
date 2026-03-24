@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://movie-pipeline.local/contracts/job.schema.json",
+  "title": "Job Manifest",
+  "description": "movie-pipeline job.json - 作业状态的唯一真相，只允许 jobctl 写入",
+  "type": "object",
+  "required": ["schema_version", "run_id", "movie", "created_at", "updated_at", "current_stage", "stages"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0",
+      "description": "Schema 版本"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^run_[0-9]{8}_[0-9]{3,}$",
+      "description": "运行 ID，格式: run_YYYYMMDD_NNN"
+    },
+    "movie": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": { "type": "string", "description": "源文件路径" },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$", "description": "源文件 SHA256" },
+        "title": { "type": "string", "description": "电影标题（可选）" }
+      },
+      "additionalProperties": false
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "创建时间 ISO 8601"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "最后更新时间 ISO 8601"
+    },
+    "current_stage": {
+      "type": "string",
+      "enum": ["P0", "P1", "P2", "P3", "P4", "P5", "completed"],
+      "description": "当前所在阶段"
+    },
+    "stages": {
+      "type": "object",
+      "description": "各阶段状态",
+      "patternProperties": {
+        "^P[0-5]$": { "$ref": "#/$defs/stage" }
+      },
+      "additionalProperties": false
+    },
+    "config": {
+      "type": "object",
+      "description": "运行配置（可选）",
+      "properties": {
+        "language": {
+          "type": "object",
+          "description": "语言配置",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": ["auto", "zh", "en"],
+              "default": "auto",
+              "description": "原片语言。auto=自动检测, zh=中文, en=英文"
+            },
+            "script": {
+              "type": "string",
+              "enum": ["zh", "en"],
+              "default": "en",
+              "description": "写稿语言"
+            },
+            "voiceover": {
+              "type": "string",
+              "enum": ["zh", "en"],
+              "default": "en",
+              "description": "配音语言"
+            },
+            "subtitles": {
+              "type": "array",
+              "description": "字幕层列表，支持1~2层",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "required": ["lang", "position"],
+                "properties": {
+                  "lang": { "type": "string", "enum": ["zh", "en"] },
+                  "position": { "type": "string", "enum": ["top", "bottom"] }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false,
+
+  "$defs": {
+    "stage": {
+      "type": "object",
+      "required": ["status", "modules"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["pending", "running", "done", "needs_review", "approved", "failed", "skipped"],
+          "description": "阶段状态"
+        },
+        "modules": {
+          "type": "object",
+          "description": "阶段内各模块状态",
+          "additionalProperties": { "$ref": "#/$defs/module_state" }
+        },
+        "gate": {
+          "$ref": "#/$defs/gate_result",
+          "description": "[DEPRECATED] 旧单 gate 结果，请使用 gates map。保留仅为兼容历史数据"
+        },
+        "gates": {
+          "type": "object",
+          "description": "门禁结果集合（key 为 gate_id）",
+          "additionalProperties": { "$ref": "#/$defs/gate_result" }
+        },
+        "approved_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "审批通过时间"
+        },
+        "started_at": { "type": "string", "format": "date-time" },
+        "completed_at": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": false
+    },
+
+    "module_state": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["pending", "running", "done", "failed", "skipped"]
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "当前尝试次数"
+        },
+        "inputs_hash": {
+          "type": "string",
+          "description": "输入指纹 sha256:..."
+        },
+        "outputs_hash": {
+          "type": "string",
+          "description": "输出指纹 sha256:..."
+        },
+        "result_path": {
+          "type": "string",
+          "description": "result.json 相对路径"
+        },
+        "error": {
+          "type": "object",
+          "description": "最后一次错误（如有）",
+          "properties": {
+            "code": { "type": "string" },
+            "tier": { "type": "string", "enum": ["retryable", "degradable", "unrecoverable"] },
+            "message": { "type": "string" }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "gate_result": {
+      "type": "object",
+      "required": ["gate_id", "type", "quality"],
+      "properties": {
+        "gate_id": { "type": "string" },
+        "type": { "type": "string", "enum": ["hard", "soft"] },
+        "quality": {
+          "type": "object",
+          "required": ["status", "degraded"],
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": ["pass", "soft_fail", "hard_fail"]
+            },
+            "degraded": {
+              "type": "boolean",
+              "description": "是否发生降级"
+            },
+            "checks": {
+              "type": "object",
+              "description": "各检查项结果",
+              "additionalProperties": {
+                "oneOf": [
+                  { "type": "string", "enum": ["pass", "fail"] },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {},
+                      "threshold": {},
+                      "passed": { "type": "boolean" }
+                    }
+                  }
+                ]
+              }
+            },
+            "notes": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        "checked_at": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

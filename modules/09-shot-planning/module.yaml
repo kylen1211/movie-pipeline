@@ -1,0 +1,15 @@
+name: 09-shot-planning
+version: 0.1.0
+stage: P2
+type: cli
+description: 镜头规划 v1-alpha — 字幕锚定 + 时间线兜底 + 源时长充足性保证
+runtime: local
+dependencies:
+  external: []
+  python: []
+inputs:
+  - role: scene_index
+  - role: script_segments
+  - role: narrative_constraints
+outputs:
+  - role: shot_plan

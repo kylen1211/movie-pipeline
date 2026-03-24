@@ -1,0 +1,7 @@
+{
+  "model_id": "mock-model-v1",
+  "raw_text": "{\"text\":\"主引擎在倒数归零时点火。一枚火箭在阿姆斯特丹上空升起，在云层中留下白色烟雾。但这个故事并不关于太空。它讲的是桥下的两个人，看着关系破裂。赛莉亚是一名机器人工程师，多年前在事故中失去了一只手。她的男友汤姆声称机械手不会困扰他。但赛莉亚心知肚明，她能看到他触碰时的退缩。她质问他为什么不能承认害怕。汤姆承认自己做噩梦，梦中巨大的机械生物追逐他。赛莉亚听够了，告诉他一切结束。当火箭消失在云层中，两人在桥上分离。\",\"word_count\":185,\"emotion_label\":\"tension\",\"visual_intent\":\"展示火箭引擎点火升空的画面，切到汤姆和赛莉亚在阿姆斯特丹桥上争吵，强调太空雄心与人际冲突的对比。\",\"shot_hint_keywords\":[\"wide-shot\",\"engine\",\"celia\",\"robot\",\"hand\",\"robotics\",\"space\",\"nightmares\"],\"break_points\":[10,22,34,46,58,70,82,94,106,118,130,142,154,166,178],\"voiceability\":{\"max_sentence_words\":18,\"hard_words\":[\"赛莉亚\",\"阿姆斯特丹\"],\"pronunciation_notes\":{\"赛莉亚\":\"sài lì yà\",\"阿姆斯特丹\":\"ā mǔ sī tè dān\"}}}",
+  "usage": { "input_tokens": 1500, "output_tokens": 800 },
+  "finish_reason": "end_turn",
+  "timestamp": "2026-03-01T12:00:00Z"
+}

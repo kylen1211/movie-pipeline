@@ -1,0 +1,78 @@
+gate_id: G-ShotPlan
+stage: P3
+type: hard
+description: "镜头规划质检门禁"
+
+sources:
+  09-result:
+    module: "09-shot-planning"
+    file: "result.json"
+
+checks:
+  - id: module_ok
+    description: "镜头规划模块执行成功"
+    source: 09-result
+    path: "ok"
+    op: eq
+    expect: true
+
+  - id: coverage
+    description: "段落覆盖率 100%"
+    source: 09-result
+    path: "metrics.coverage_pct"
+    op: gte
+    expect: 100.0
+
+  - id: avg_confidence
+    description: "平均置信度 >= 0.20（对白稀疏片降级，待类型分流后收紧）"
+    source: 09-result
+    path: "metrics.avg_confidence"
+    op: gte
+    expect: 0.20
+    severity: warn
+
+  - id: fallback_ratio
+    description: "fallback 比例 <= 35%（对白稀疏片降级，待类型分流后收紧）"
+    source: 09-result
+    path: "metrics.fallback_applied_pct"
+    op: lte
+    expect: 35.0
+    severity: warn
+
+  - id: max_source_gap
+    description: "全局源素材最大缺口 <= 180s（时序压缩模式允许更大间隙）"
+    source: 09-result
+    path: "metrics.max_source_gap_sec"
+    op: lte
+    expect: 180.0
+
+  - id: source_end_gap
+    description: "尾段源素材缺口 <= 90s"
+    source: 09-result
+    path: "metrics.source_end_gap_sec"
+    op: lte
+    expect: 90.0
+
+  - id: min_inter_shot_gap
+    description: "同段内镜头最小间隙 >= 0s（负值=重叠，0=紧邻无间隙，预警 gap-fill 困难）"
+    source: 09-result
+    path: "metrics.min_inter_shot_gap_sec"
+    op: gte
+    expect: 0.0
+    severity: warn
+
+  - id: per_segment_source_coverage
+    description: "每段镜头源素材覆盖率 >= 0.6（不足说明镜头太少）"
+    source: 09-result
+    path: "metrics.per_segment_min_source_coverage"
+    op: gte
+    expect: 0.6
+    severity: warn
+
+  # --- V0.2.3 新增 ---
+  - id: source_verified_pct
+    description: "素材验证通过率 >= 80%"
+    source: 09-result
+    path: "metrics.source_verified_pct"
+    op: gte
+    expect: 80.0

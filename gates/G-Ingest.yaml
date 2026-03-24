@@ -1,0 +1,31 @@
+gate_id: G-Ingest
+stage: P0
+type: hard
+description: "媒体导入质检门禁"
+
+sources:
+  00-result:
+    module: "00-media-ingest"
+    file: "result.json"
+
+checks:
+  - id: module_ok
+    description: "模块执行成功"
+    source: 00-result
+    path: "ok"
+    op: eq
+    expect: true
+
+  - id: proxy_file
+    description: "代理视频文件存在"
+    source: $filesystem
+    path: "00-media-ingest/proxy.mp4"
+    op: exists
+    expect: null
+
+  - id: metadata_file
+    description: "元数据文件存在"
+    source: $filesystem
+    path: "00-media-ingest/metadata.json"
+    op: exists
+    expect: null

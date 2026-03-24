@@ -1,0 +1,7 @@
+{
+  "model_id": "mock-model-v1",
+  "raw_text": "{\"text\":\"As we all know, The Shawshank Redemption is one of the greatest films ever made. Needless to say, this movie changed cinema forever. It goes without saying that Andy Dufresne is one of the most iconic characters in film history. Without further ado, let us dive into this incredible story of hope and redemption. The year was 1994 and audiences were about to witness something truly special. A quiet banker walked through prison gates carrying nothing but determination. Inside those walls he would find both friendship and freedom.\",\"word_count\":89,\"emotion_label\":\"neutral\",\"visual_intent\":\"Show movie poster and title card with dramatic lighting.\",\"shot_hint_keywords\":[\"wide-shot\",\"movie-poster\"],\"break_points\":[12,24,40,52,65,78],\"voiceability\":{\"max_sentence_words\":18,\"hard_words\":[],\"pronunciation_notes\":{}}}",
+  "usage": { "input_tokens": 1500, "output_tokens": 600 },
+  "finish_reason": "end_turn",
+  "timestamp": "2026-02-22T20:00:10Z"
+}

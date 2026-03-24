@@ -1,0 +1,17 @@
+name: 00-media-ingest
+version: 0.1.0
+stage: P0
+type: cli
+description: 素材导入与标准化
+runtime: local
+dependencies:
+  external:
+    - ffmpeg >= 6.0
+    - ffprobe >= 6.0
+  python: []
+inputs:
+  - role: source_video
+outputs:
+  - role: proxy_video
+  - role: source_audio
+  - role: media_metadata

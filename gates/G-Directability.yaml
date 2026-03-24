@@ -1,0 +1,45 @@
+gate_id: G-Directability
+stage: P2.5
+type: hard
+description: "脚本可交付性门禁 — 验证 Module 08 产出是否有足够密度供 Module 09 执行"
+
+sources:
+  08-result:
+    module: "08-scriptwriting"
+    file: "result.json"
+
+checks:
+  - id: coverage_density
+    description: "镜头覆盖密度：planned_shots 数量 >= 预估 clip 需求的 75%"
+    source: 08-result
+    path: "metrics.coverage_density_ratio"
+    op: gte
+    expect: 0.75
+
+  - id: transition_coverage
+    description: "转场指令覆盖率 >= 90%"
+    source: 08-result
+    path: "metrics.transition_coverage_pct"
+    op: gte
+    expect: 90.0
+
+  - id: max_uncovered_window
+    description: "最大未覆盖连续窗口 <= 8s"
+    source: 08-result
+    path: "metrics.max_uncovered_window_sec"
+    op: lte
+    expect: 8.0
+
+  - id: avg_planned_shots_per_segment
+    description: "每段平均 planned_shots >= 10"
+    source: 08-result
+    path: "metrics.avg_planned_shots_per_segment"
+    op: gte
+    expect: 10
+
+  - id: predicted_gap_ratio
+    description: "预测的 gap_bridge 比率 <= 20%"
+    source: 08-result
+    path: "metrics.predicted_gap_ratio_pct"
+    op: lte
+    expect: 20.0

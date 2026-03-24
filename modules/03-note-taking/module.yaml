@@ -1,0 +1,23 @@
+name: 03-note-taking
+version: 0.1.0
+stage: P1
+type: cli
+description: 场景切点检测 + ASR 转写 + 切点合并
+runtime: local
+dependencies:
+  python:
+    - scenedetect >= 0.6
+    - faster-whisper >= 1.0
+    - Pillow
+    - numpy
+inputs:
+  - role: proxy_video
+  - role: source_audio
+  - role: media_metadata
+  - role: subtitle
+    required: false
+outputs:
+  - role: scene_index
+  - role: shot_index
+  - role: asr_transcript
+  - role: sequence_index

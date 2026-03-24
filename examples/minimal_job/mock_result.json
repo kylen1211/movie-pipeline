@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "ok": true,
+  "module_name": "00-media-ingest",
+  "module_version": "0.1.0",
+  "run_id": "__PLACEHOLDER__",
+  "attempt": 1,
+  "inputs_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "outputs": [
+    {
+      "role": "source_video",
+      "path": "artifacts/00-media-ingest/source.mp4",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "metrics": {
+    "duration_sec": 1.0,
+    "resolution": "320x240",
+    "codec": "h264"
+  },
+  "provenance": {
+    "tool_versions": {
+      "ffmpeg": "7.x"
+    },
+    "hostname": "smoke-test"
+  },
+  "processing_time_sec": 0.1
+}

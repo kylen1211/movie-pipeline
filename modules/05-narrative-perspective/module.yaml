@@ -1,0 +1,21 @@
+name: 05-narrative-perspective
+version: 0.1.0
+stage: P2
+type: prompt
+description: 叙事视角生成（LLM 推理 + Python 规则校验 + 确定性派生）
+runtime: local
+dependencies:
+  external: []
+  python: []
+inputs:
+  - role: scene_index
+  - role: media_metadata
+  - role: movie_outline
+  - role: topic_report
+    optional: true
+  - role: knowledge_base
+    optional: true
+outputs:
+  - role: narrative_constraints
+  - role: text_control_profile
+  - role: generation_log

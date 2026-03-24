@@ -1,0 +1,71 @@
+gate_id: G-Render
+stage: P4
+type: hard
+description: "渲染质检门禁"
+
+sources:
+  render_result:
+    module: "17-render"
+    file: "result.json"
+  render_qc:
+    module: "17-render"
+    file: "qc-report.json"
+
+checks:
+  - id: file_playable
+    description: "final.mp4 可播放（含 video + audio stream）"
+    source: render_qc
+    path: "checks.playable.passed"
+    op: eq
+    expect: true
+
+  - id: duration_deviation
+    description: "时长偏差 <= 30%"
+    source: render_qc
+    path: "checks.duration.passed"
+    op: eq
+    expect: true
+
+  - id: loudness_range
+    description: "响度 -16 ~ -12 LUFS"
+    source: render_qc
+    path: "checks.loudness.integrated_lufs"
+    op: between
+    expect: [-16.0, -12.0]
+
+  - id: true_peak
+    description: "True Peak <= -1.0 dBTP"
+    source: render_qc
+    path: "checks.loudness.true_peak_dbtp"
+    op: lte
+    expect: -1.0
+
+  - id: stream_sync
+    description: "视频/音频流时长偏差 <= 0.5s"
+    source: render_qc
+    path: "checks.stream_sync.passed"
+    op: eq
+    expect: true
+
+  - id: ending_coverage
+    description: "结尾覆盖完整，无大尾段缺失"
+    source: render_qc
+    path: "checks.ending_coverage.passed"
+    op: eq
+    expect: true
+
+  - id: clip_diversity
+    description: "clip diversity 无 WARN"
+    source: render_qc
+    path: "checks.clip_diversity.warn"
+    op: eq
+    expect: false
+    severity: warn
+
+  - id: semantic_evidence
+    description: "semantic evidence 无 WARN"
+    source: render_qc
+    path: "checks.semantic_evidence.warn"
+    op: eq
+    expect: false
+    severity: warn

@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "shot-plan.schema.json",
+  "title": "Shot Plan",
+  "description": "Full product schema for 09-shot-planning output (shot-plan.json)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "module_version",
+    "total_segments",
+    "total_shots_assigned",
+    "coverage_pct",
+    "avg_confidence",
+    "route_breakdown",
+    "assignments",
+    "fallback_pct",
+    "reuse_count",
+    "source_span_sec",
+    "source_span_pct",
+    "unique_window_count",
+    "unique_window_ratio",
+    "degraded",
+    "source_verified_pct",
+    "fallback_applied_count"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "2.0"
+    },
+    "module_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "total_segments": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "total_shots_assigned": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "coverage_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "avg_confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "key_beat_candidate_segments": {
+      "type": "integer",
+      "minimum": 0,
+      "deprecated": true,
+      "description": "Deprecated in v2.0. Retained for backward compatibility."
+    },
+    "key_beat_candidate_coverage_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "deprecated": true,
+      "description": "Deprecated in v2.0. Retained for backward compatibility."
+    },
+    "bridge_candidate_count": {
+      "type": "integer",
+      "minimum": 0,
+      "deprecated": true,
+      "description": "Deprecated in v2.0. Retained for backward compatibility."
+    },
+    "bridge_candidate_density": {
+      "type": "number",
+      "minimum": 0,
+      "deprecated": true,
+      "description": "Deprecated in v2.0. Retained for backward compatibility."
+    },
+    "literal_candidate_segments": {
+      "type": "integer",
+      "minimum": 0,
+      "deprecated": true,
+      "description": "Deprecated in v2.0. Retained for backward compatibility."
+    },
+    "literal_candidate_coverage_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "deprecated": true,
+      "description": "Deprecated in v2.0. Retained for backward compatibility."
+    },
+    "route_breakdown": {
+      "$ref": "#/$defs/route_breakdown"
+    },
+    "assignments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/assignment"
+      }
+    },
+    "fallback_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "reuse_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "source_span_sec": {
+      "type": "number",
+      "minimum": 0
+    },
+    "source_span_pct": {
+      "type": "number",
+      "minimum": 0
+    },
+    "unique_window_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "unique_window_ratio": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "degraded": {
+      "type": "boolean"
+    },
+    "source_verified_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "fallback_applied_count": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "route_breakdown": {
+      "type": "object",
+      "required": ["verified_direct", "fallback_substitution"],
+      "properties": {
+        "verified_direct": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fallback_substitution": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "assignment": {
+      "type": "object",
+      "required": ["segment_id", "segment_index", "coverage", "shots"],
+      "properties": {
+        "segment_id": {
+          "type": "string",
+          "pattern": "^seg_[0-9]{3}$"
+        },
+        "segment_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "coverage": {
+          "type": "boolean"
+        },
+        "shots": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/$defs/shot"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "shot": {
+      "type": "object",
+      "required": [
+        "shot_id",
+        "sequence_id",
+        "in_point",
+        "out_point",
+        "confidence",
+        "route",
+        "match_details",
+        "fallback_type",
+        "original_sequence_id",
+        "target_duration_sec",
+        "source_verified",
+        "fallback_applied"
+      ],
+      "properties": {
+        "shot_id": {
+          "type": "string",
+          "pattern": "^shot_[0-9]{4}$"
+        },
+        "sequence_id": {
+          "type": "string",
+          "pattern": "^seq_[0-9]{3}$"
+        },
+        "in_point": {
+          "type": "number",
+          "minimum": 0
+        },
+        "out_point": {
+          "type": "number",
+          "minimum": 0
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "route": {
+          "type": "string",
+          "enum": ["verified_direct", "fallback_substitution"]
+        },
+        "match_details": {
+          "type": "object",
+          "description": "Route-specific details. Shape varies by route.",
+          "minProperties": 1
+        },
+        "fallback_type": {
+          "type": ["string", "null"],
+          "enum": ["timeline_uniform", null]
+        },
+        "original_sequence_id": {
+          "type": "string",
+          "pattern": "^seq_[0-9]{3}$"
+        },
+        "target_duration_sec": {
+          "type": "number",
+          "minimum": 0
+        },
+        "source_verified": {
+          "type": "boolean"
+        },
+        "fallback_applied": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

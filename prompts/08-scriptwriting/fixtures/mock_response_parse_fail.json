@@ -1,0 +1,7 @@
+{
+  "model_id": "mock-model-v1",
+  "raw_text": "Here is the script segment:\n\nThe Shawshank Redemption opens with Andy Dufresne arriving at prison. This is clearly not valid JSON output.",
+  "usage": { "input_tokens": 1500, "output_tokens": 200 },
+  "finish_reason": "end_turn",
+  "timestamp": "2026-02-22T20:00:15Z"
+}

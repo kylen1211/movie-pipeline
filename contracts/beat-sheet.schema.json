@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "beat-sheet",
+  "description": "节拍表 — ⑥ 节拍结构模块核心产出",
+  "type": "object",
+  "required": [
+    "schema_version", "target_duration_sec", "actual_duration_sec",
+    "duration_deviation_pct", "total_chapters", "total_words",
+    "words_per_sec", "structure_recipe", "chapters",
+    "foreshadow_payoff_pairs", "needs_review", "generation_metadata"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "target_duration_sec": { "type": "number", "minimum": 180, "maximum": 600 },
+    "actual_duration_sec": { "type": "number", "exclusiveMinimum": 0 },
+    "duration_deviation_pct": { "type": "number", "minimum": 0 },
+    "total_chapters": { "type": "integer", "minimum": 3, "maximum": 8 },
+    "total_words": { "type": "integer", "minimum": 1 },
+    "words_per_sec": { "type": "number", "exclusiveMinimum": 0 },
+    "structure_recipe": {
+      "type": "string",
+      "enum": ["five_act_action", "three_act_drama", "mystery_reveal"]
+    },
+    "chapters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "chapter_id", "chapter_label", "section",
+          "target_duration_sec", "target_words", "segment_goal",
+          "beat_marker_refs", "foreshadow_payoff", "chapter_tags", "emotion_arc"
+        ],
+        "properties": {
+          "chapter_id": { "type": "string", "pattern": "^ch_[0-9]{3}$" },
+          "chapter_label": { "type": "string", "minLength": 1 },
+          "section": {
+            "type": "string",
+            "enum": [
+              "hook", "setup", "escalation", "reveal", "closing",
+              "confrontation", "resolution",
+              "clues", "misdirection", "aftermath"
+            ]
+          },
+          "target_duration_sec": { "type": "number", "exclusiveMinimum": 0 },
+          "target_words": { "type": "integer", "minimum": 1 },
+          "segment_goal": { "type": "string", "minLength": 15 },
+          "sequence_id_range": { "type": "array", "items": { "type": "string" } },
+          "time_range": {
+            "type": ["object", "null"],
+            "properties": {
+              "start": { "type": "number", "minimum": 0 },
+              "end": { "type": "number", "minimum": 0 }
+            }
+          },
+          "beat_marker_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["hook", "escalation", "climax", "reveal", "payoff", "close"]
+            }
+          },
+          "foreshadow_payoff": {
+            "type": ["object", "null"],
+            "properties": {
+              "type": { "type": "string", "enum": ["foreshadow", "payoff"] },
+              "pair_id": { "type": "string", "pattern": "^fp_[0-9]{3}$" },
+              "description": { "type": "string", "minLength": 1 }
+            },
+            "required": ["type", "pair_id", "description"]
+          },
+          "chapter_tags": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "emotion_arc": {
+            "type": "string",
+            "enum": ["tension", "humor", "sadness", "calm", "climax", "awe"]
+          }
+        }
+      }
+    },
+    "foreshadow_payoff_pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["pair_id", "foreshadow_chapter_id", "payoff_chapter_id", "description"],
+        "properties": {
+          "pair_id": { "type": "string", "pattern": "^fp_[0-9]{3}$" },
+          "foreshadow_chapter_id": { "type": "string" },
+          "payoff_chapter_id": { "type": "string" },
+          "description": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "needs_review": { "type": "boolean" },
+    "generation_metadata": {
+      "type": "object",
+      "required": ["model_id", "prompt_hash", "output_schema_hash", "params_hash"],
+      "properties": {
+        "model_id": { "type": "string" },
+        "prompt_hash": { "type": "string" },
+        "output_schema_hash": { "type": "string" },
+        "params_hash": { "type": "string" }
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,69 @@
+gate_id: G-Subtitle
+stage: P3
+type: soft
+description: "字幕质检门禁"
+
+sources:
+  14-result:
+    module: "14-subtitle-qc"
+    file: "result.json"
+  14-qc:
+    module: "14-subtitle-qc"
+    file: "qc-report.json"
+
+checks:
+  - id: no_fatal_error
+    description: "模块执行成功"
+    source: 14-result
+    path: "ok"
+    op: eq
+    expect: true
+
+  - id: coverage
+    description: "字幕覆盖率 >= 95%"
+    source: 14-result
+    path: "metrics.coverage_pct"
+    op: gte
+    expect: 95.0
+
+  - id: reading_speed
+    description: "最大阅读速度 <= 25 CPS"
+    source: 14-result
+    path: "metrics.max_reading_speed_cps"
+    op: lte
+    expect: 25.0
+
+  - id: chars_per_line
+    description: "chars_per_line 检查通过"
+    source: 14-result
+    path: "metrics.checks_failed"
+    op: eq
+    expect: 0
+
+  - id: translation_entry_match
+    description: "翻译条目匹配率 == 100%（无翻译时 pass-by-default 100.0）"
+    source: 14-result
+    path: "metrics.translation_entry_match_pct"
+    op: gte
+    expect: 100.0
+
+  - id: translation_chars_per_line
+    description: "翻译 chars_per_line 通过率 >= 95%（无翻译时 pass-by-default 100.0）"
+    source: 14-result
+    path: "metrics.translation_chars_per_line_pass_pct"
+    op: gte
+    expect: 95.0
+
+  - id: translation_empty_entries
+    description: "翻译条目无空文本"
+    source: 14-result
+    path: "metrics.translation_empty_entries"
+    op: eq
+    expect: 0
+
+  - id: subtitle_languages_match
+    description: "字幕语言数量与配置严格匹配"
+    source: 14-result
+    path: "metrics.subtitle_languages_match"
+    op: eq
+    expect: true

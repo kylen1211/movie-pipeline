@@ -1,0 +1,314 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "script-segments.schema.json",
+  "title": "Script Segments",
+  "description": "Full product schema for 08-scriptwriting output (script-segments.json)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "language",
+    "total_words",
+    "total_segments",
+    "target_duration_min",
+    "estimated_duration_min",
+    "needs_review_any",
+    "segments",
+    "consistency_check"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "2.0"
+    },
+    "language": {
+      "type": "string",
+      "enum": ["en", "zh"]
+    },
+    "total_words": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "total_segments": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "target_duration_min": {
+      "type": "number",
+      "minimum": 3,
+      "maximum": 15
+    },
+    "estimated_duration_min": {
+      "type": "number",
+      "minimum": 0
+    },
+    "needs_review_any": {
+      "type": "boolean"
+    },
+    "segments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/segment"
+      }
+    },
+    "consistency_check": {
+      "$ref": "#/$defs/consistency_check"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "segment": {
+      "type": "object",
+      "required": [
+        "index",
+        "id",
+        "section",
+        "chapter_id",
+        "chapter_label",
+        "segment_goal",
+        "sequence_id_range",
+        "time_range",
+        "text",
+        "word_count",
+        "emotion_label",
+        "visual_intent",
+        "shot_hint_keywords",
+        "break_points",
+        "voiceability",
+        "needs_review",
+        "quality_flags",
+        "planned_shots",
+        "transition_hints",
+        "pacing_intent",
+        "duration_budget_sec"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^seg_[0-9]{3}$"
+        },
+        "section": {
+          "type": "string",
+          "enum": ["opening", "development", "climax", "resolution", "closing"]
+        },
+        "chapter_id": {
+          "type": "string",
+          "pattern": "^ch_[0-9]{3}$"
+        },
+        "chapter_label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "segment_goal": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sequence_id_range": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "time_range": {
+          "$ref": "#/$defs/time_range"
+        },
+        "literal_required_windows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/time_range"
+          }
+        },
+        "bridge_required_markers": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "closure_mode": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "word_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "emotion_label": {
+          "type": "string",
+          "enum": ["tension", "joy", "sadness", "surprise", "anger", "neutral", "humor", "awe"]
+        },
+        "visual_intent": {
+          "type": "string",
+          "minLength": 10
+        },
+        "shot_hint_keywords": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 2
+        },
+        "break_points": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 1
+        },
+        "voiceability": {
+          "$ref": "#/$defs/voiceability"
+        },
+        "needs_review": {
+          "type": "boolean"
+        },
+        "quality_flags": {
+          "$ref": "#/$defs/quality_flags"
+        },
+        "planned_shots": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/planned_shot" }
+        },
+        "transition_hints": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/transition_hint" }
+        },
+        "pacing_intent": {
+          "type": "string",
+          "minLength": 5
+        },
+        "duration_budget_sec": {
+          "type": "number",
+          "minimum": 5,
+          "maximum": 300
+        },
+        "max_source_gap_sec": {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 45
+        },
+        "segment_entry_transition": {
+          "$ref": "#/$defs/segment_entry_transition"
+        }
+      },
+      "additionalProperties": false
+    },
+    "voiceability": {
+      "type": "object",
+      "required": ["max_sentence_words", "hard_words", "pronunciation_notes"],
+      "properties": {
+        "max_sentence_words": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hard_words": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "pronunciation_notes": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "quality_flags": {
+      "type": "object",
+      "required": ["passed", "cliche_count", "retry_count"],
+      "properties": {
+        "passed": { "type": "boolean" },
+        "cliche_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "retry_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "time_range": {
+      "type": "object",
+      "required": ["start", "end"],
+      "properties": {
+        "start": {
+          "type": "number",
+          "minimum": 0
+        },
+        "end": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "consistency_check": {
+      "type": "object",
+      "required": [
+        "character_names",
+        "duplicate_sentences",
+        "total_words_deviation_pct",
+        "all_segments_passed"
+      ],
+      "properties": {
+        "character_names": {
+          "type": "object",
+          "additionalProperties": { "type": "integer" }
+        },
+        "duplicate_sentences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["seg_a", "seg_b", "sentence_a", "sentence_b", "similarity"],
+            "properties": {
+              "seg_a": { "type": "string" },
+              "seg_b": { "type": "string" },
+              "sentence_a": { "type": "string" },
+              "sentence_b": { "type": "string" },
+              "similarity": { "type": "number", "minimum": 0, "maximum": 1 }
+            }
+          }
+        },
+        "total_words_deviation_pct": {
+          "type": "number"
+        },
+        "all_segments_passed": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "planned_shot": {
+      "type": "object",
+      "required": ["sequence_id", "reason", "priority"],
+      "properties": {
+        "sequence_id": { "type": "string", "pattern": "^seq_[0-9]{3}$" },
+        "reason": { "type": "string", "minLength": 2 },
+        "priority": { "type": "string", "enum": ["must_use", "preferred", "optional"] }
+      },
+      "additionalProperties": false
+    },
+    "transition_hint": {
+      "type": "object",
+      "required": ["after_shot_index", "type", "reason"],
+      "properties": {
+        "after_shot_index": { "type": "integer", "minimum": 0 },
+        "type": { "type": "string", "enum": ["cut", "dissolve", "fade_in", "fade_out"] },
+        "reason": { "type": "string", "minLength": 2 }
+      },
+      "additionalProperties": false
+    },
+    "segment_entry_transition": {
+      "type": "object",
+      "required": ["type", "reason"],
+      "properties": {
+        "type": { "type": "string", "enum": ["cut", "dissolve", "fade_in", "fade_out"] },
+        "duration": { "type": "number", "minimum": 0.1, "maximum": 2.0 },
+        "reason": { "type": "string", "minLength": 2 }
+      },
+      "additionalProperties": false
+    }
+  }
+}

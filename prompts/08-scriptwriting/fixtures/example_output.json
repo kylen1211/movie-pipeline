@@ -1,0 +1,16 @@
+{
+  "text": "After the breakup, Thom wanders alone through the streets of Amsterdam. He cannot stop talking to himself about what went wrong. He passes strangers who seem to stare at his guilt. A woman nearby whispers that it was not his fault. But Thom knows the truth runs deeper than blame. Meanwhile, in a research lab across the city, a scientist named Barley prepares for an extraordinary experiment. His team checks every system twice. Barley asks if everyone is ready. The monitors glow green and the systems come alive one by one. Go, the team leader commands, and the lab erupts into action. Cables hum and machines spin as the experiment begins its countdown. Barley watches the readings climb with quiet passion. He believes this work could change everything. Back on the bridge, Thom remembers what Celia once told him about love. She said that real love demands honesty and tenderness. You cannot hide from the person you care about. The fault was not in her robot hand. The fault was in his fear. As the experiment peaks, the boundary between past and present dissolves. Thom finally understands what he must do.",
+  "word_count": 191,
+  "emotion_label": "awe",
+  "visual_intent": "Show Thom wandering through Amsterdam streets intercut with Barley preparing systems in the research lab, building tension as both storylines converge toward a climactic moment.",
+  "shot_hint_keywords": ["talking", "fault", "ready", "systems", "go", "love", "passion", "action", "barley"],
+  "break_points": [9, 20, 31, 42, 53, 64, 74, 84, 93, 104, 114, 125, 136, 147, 158, 170, 182],
+  "voiceability": {
+    "max_sentence_words": 18,
+    "hard_words": ["Barley", "Amsterdam"],
+    "pronunciation_notes": {
+      "Barley": "BAR-lee",
+      "Amsterdam": "AM-ster-dam"
+    }
+  }
+}

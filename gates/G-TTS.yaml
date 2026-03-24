@@ -1,0 +1,62 @@
+gate_id: G-TTS
+stage: P3
+type: hard
+description: "TTS 语音合成质检门禁"
+
+sources:
+  12-result:
+    module: "12-tts-voiceover"
+    file: "result.json"
+
+checks:
+  - id: module_ok
+    description: "TTS 模块执行成功"
+    source: 12-result
+    path: "ok"
+    op: eq
+    expect: true
+
+  - id: no_dummy_voice
+    description: "禁止使用 dummy 占位语音"
+    source: 12-result
+    path: "metrics.voice"
+    op: neq
+    expect: "dummy"
+
+  - id: synthesis_rate
+    description: "合成率 >= 99%"
+    source: 12-result
+    path: "metrics.synthesis_rate_pct"
+    op: gte
+    expect: 99.0
+
+  - id: avg_wpm
+    description: "平均语速 130-180 WPM"
+    source: 12-result
+    path: "metrics.avg_wpm"
+    op: between
+    expect: [130, 180]
+    severity: warn
+
+  - id: normalized_speech_rate
+    description: "归一化语速 130-180（中文 CPM÷1.67 → 等效 WPM）"
+    source: 12-result
+    path: "metrics.normalized_speech_rate"
+    op: between
+    expect: [130, 180]
+    severity: warn
+
+  - id: voice_language_match
+    description: "声线语言与配置匹配"
+    source: 12-result
+    path: "metrics.voice_language_match"
+    op: eq
+    expect: true
+
+  - id: word_boundary_coverage
+    description: "word boundary 覆盖率 > 0（Edge-TTS 限制允许 warn）"
+    source: 12-result
+    path: "metrics.segments_no_word_boundaries"
+    op: lte
+    expect: 6
+    severity: warn

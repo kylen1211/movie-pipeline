@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://movie-pipeline.local/contracts/content-profile.schema.json",
+  "title": "Content Profile",
+  "type": "object",
+  "required": ["schema_version", "content_type", "classification", "parameters", "gate_overrides", "prompt_template_id", "budget_constraints"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.1" },
+    "content_type": {
+      "type": "string",
+      "enum": ["dialogue_dense", "dialogue_sparse", "visual_only"]
+    },
+    "classification": { "type": "object", "additionalProperties": true },
+    "parameters": { "type": "object", "additionalProperties": true },
+    "gate_overrides": { "type": "object", "additionalProperties": true },
+    "prompt_template_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "budget_constraints": {
+      "type": "object",
+      "required": ["target_duration_sec", "voiceover_coverage_max"],
+      "properties": {
+        "target_duration_sec": { "type": "number", "minimum": 60, "maximum": 900 },
+        "voiceover_coverage_max": { "type": "number", "minimum": 0.3, "maximum": 0.95 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

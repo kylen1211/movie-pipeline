@@ -1,0 +1,25 @@
+name: 17-render
+version: 0.1.0
+stage: P4
+type: cli
+description: 渲染输出（占位版：proxy + wav -> final.mp4）
+runtime: local
+dependencies:
+  external:
+    - ffmpeg >= 6.0
+    - ffprobe >= 6.0
+  python: []
+inputs:
+  - role: proxy_video
+  - role: voiceover_audio
+  - role: mixed_audio
+    optional: true
+  - role: edl_timeline
+    optional: true
+  - role: subtitles_srt
+    optional: true
+  - role: subtitles_ass
+    optional: true
+outputs:
+  - role: final_video
+  - role: qc_report

@@ -1,0 +1,32 @@
+gate_id: G-ShotProcess
+stage: P3
+type: hard
+description: "镜头处理质检门禁"
+
+sources:
+  10-result:
+    module: "10-shot-processing"
+    file: "result.json"
+
+checks:
+  - id: module_ok
+    description: "镜头处理模块执行成功"
+    source: 10-result
+    path: "ok"
+    op: eq
+    expect: true
+
+  - id: success_rate
+    description: "处理成功率 >= 95%"
+    source: 10-result
+    path: "metrics.success_rate_pct"
+    op: gte
+    expect: 95.0
+
+  - id: black_frame_warnings
+    description: "黑帧警告数 <= 5"
+    source: 10-result
+    path: "metrics.black_frame_warnings"
+    op: lte
+    expect: 5
+    severity: warn

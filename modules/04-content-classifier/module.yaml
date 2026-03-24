@@ -1,0 +1,13 @@
+name: 04-content-classifier
+version: 0.1.0
+stage: P1
+type: cli
+description: 内容分类 - 根据 ASR 覆盖率和视觉节奏判定影片类型
+runtime: local
+dependencies:
+  python: []
+inputs:
+  - role: media_metadata
+  - role: analysis_result
+outputs:
+  - role: content_profile

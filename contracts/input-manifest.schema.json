@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://movie-pipeline.local/contracts/input-manifest.schema.json",
+  "title": "Module Input Manifest",
+  "description": "模块输入清单 - 由 jobctl 生成，模块只读",
+  "type": "object",
+  "required": ["schema_version", "module_name", "module_version", "run_id", "attempt", "inputs"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "module_name": {
+      "type": "string",
+      "pattern": "^[0-9]{2}-[a-z-]+$",
+      "description": "模块名称，如 00-media-ingest"
+    },
+    "module_version": {
+      "type": "string",
+      "description": "模块版本号"
+    },
+    "run_id": {
+      "type": "string",
+      "description": "运行 ID"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "当前尝试次数"
+    },
+    "contract_versions": {
+      "type": "object",
+      "description": "依赖的契约版本",
+      "additionalProperties": { "type": "string" }
+    },
+    "params": {
+      "type": "object",
+      "description": "模块运行参数",
+      "additionalProperties": true
+    },
+    "inputs": {
+      "type": "array",
+      "description": "输入文件清单",
+      "items": {
+        "type": "object",
+        "required": ["role", "path"],
+        "properties": {
+          "role": {
+            "type": "string",
+            "description": "输入角色标识，如 source_video / proxy_video / script_segments"
+          },
+          "path": {
+            "type": "string",
+            "description": "文件路径（相对于 runs/<run-id>/）"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "文件 SHA256（可选，用于缓存命中判断）"
+          },
+          "contract": {
+            "type": "string",
+            "description": "对应的 schema 文件名（如有业务契约）"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

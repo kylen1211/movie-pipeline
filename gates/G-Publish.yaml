@@ -1,0 +1,24 @@
+gate_id: G-Publish
+stage: P5
+type: hard
+description: "发布质检门禁（占位，待 ⑱ 模块实现时细化）"
+
+sources:
+  18-result:
+    module: "18-publish"
+    file: "result.json"
+
+checks:
+  - id: upload_ok
+    description: "上传成功"
+    source: 18-result
+    path: "ok"
+    op: eq
+    expect: true
+
+  - id: video_url
+    description: "视频 URL 存在"
+    source: 18-result
+    path: "metrics.video_url"
+    op: exists
+    expect: null

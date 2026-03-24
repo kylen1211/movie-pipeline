@@ -1,0 +1,18 @@
+name: 10-shot-processing
+version: 0.1.0
+stage: P2
+type: cli
+description: 镜头加工 v1 — FFmpeg 裁切 + 分辨率统一 + 风格配置
+runtime: local
+dependencies:
+  external:
+    - ffmpeg >= 6.0
+    - ffprobe >= 6.0
+  python: []
+inputs:
+  - role: shot_plan
+  - role: proxy_video
+  - role: compliance_rules
+outputs:
+  - role: processed_shots_index
+  - role: shot_report

@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://movie-pipeline.local/contracts/module-result.schema.json",
+  "title": "Module Result",
+  "description": "模块输出结果信封 - 模块执行完毕后写入 output-dir/result.json",
+  "type": "object",
+  "required": ["schema_version", "ok", "module_name", "module_version", "run_id", "attempt"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "ok": {
+      "type": "boolean",
+      "description": "执行是否成功"
+    },
+    "module_name": {
+      "type": "string",
+      "description": "模块名称"
+    },
+    "module_version": {
+      "type": "string",
+      "description": "模块版本号"
+    },
+    "run_id": {
+      "type": "string",
+      "description": "运行 ID"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "尝试次数"
+    },
+    "inputs_hash": {
+      "type": "string",
+      "description": "输入指纹，用于缓存与重跑判断"
+    },
+    "outputs": {
+      "type": "array",
+      "description": "输出产物清单",
+      "items": {
+        "type": "object",
+        "required": ["role", "path"],
+        "properties": {
+          "role": {
+            "type": "string",
+            "description": "产物角色标识"
+          },
+          "path": {
+            "type": "string",
+            "description": "产物路径（相对于 output-dir）"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "产物 SHA256"
+          },
+          "contract": {
+            "type": "string",
+            "description": "对应的 schema 文件名（如有业务契约）"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "description": "模块指标（模块自定义）",
+      "additionalProperties": true
+    },
+    "provenance": {
+      "type": "object",
+      "description": "可复现元数据",
+      "properties": {
+        "tool_versions": {
+          "type": "object",
+          "description": "工具版本（如 ffmpeg, pyscenedetect）",
+          "additionalProperties": { "type": "string" }
+        },
+        "model_id": {
+          "type": "string",
+          "description": "LLM 模型 ID（prompt module 用）"
+        },
+        "model_params": {
+          "type": "object",
+          "description": "LLM 参数（temperature 等）",
+          "additionalProperties": true
+        },
+        "prompt_hash": {
+          "type": "string",
+          "description": "prompt 模板 hash（prompt module 用）"
+        },
+        "contracts_version": {
+          "type": "string",
+          "description": "使用的契约版本"
+        },
+        "git_rev": {
+          "type": "string",
+          "description": "代码 git commit hash"
+        },
+        "hostname": {
+          "type": "string",
+          "description": "执行主机名"
+        }
+      },
+      "additionalProperties": false
+    },
+    "error": {
+      "type": ["object", "null"],
+      "description": "错误信息（ok=false 时必填）",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "错误码，如 ASR_TIMEOUT"
+        },
+        "tier": {
+          "type": "string",
+          "enum": ["retryable", "degradable", "unrecoverable"],
+          "description": "错误级别"
+        },
+        "message": {
+          "type": "string",
+          "description": "人类可读错误信息"
+        },
+        "details": {
+          "type": "object",
+          "description": "错误详情",
+          "additionalProperties": true
+        },
+        "retry_after_sec": {
+          "type": "number",
+          "description": "建议重试等待秒数"
+        }
+      },
+      "required": ["code", "tier", "message"]
+    },
+    "processing_time_sec": {
+      "type": "number",
+      "description": "处理耗时（秒）"
+    },
+    "quality_flags": {
+      "type": "object",
+      "description": "质量标记（模块自定义，用于标识数据质量问题）",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

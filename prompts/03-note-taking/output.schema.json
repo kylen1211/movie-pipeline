@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "03-note-taking stage5 labels output",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "sequence_id",
+      "summary",
+      "characters",
+      "emotion_tags",
+      "narrative_function",
+      "narrative_modifiers",
+      "label_confidence"
+    ],
+    "properties": {
+      "sequence_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "summary": {
+        "type": "string"
+      },
+      "characters": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "emotion_tags": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "tension",
+            "calm",
+            "humor",
+            "sadness",
+            "awe",
+            "climax",
+            "fear",
+            "anger",
+            "surprise",
+            "neutral"
+          ]
+        }
+      },
+      "narrative_function": {
+        "type": "string",
+        "enum": [
+          "setup",
+          "escalation",
+          "climax",
+          "resolution",
+          "transition"
+        ]
+      },
+      "narrative_modifiers": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "foreshadow",
+            "reveal",
+            "reversal",
+            "sacrifice",
+            "chase",
+            "battle",
+            "comic_relief"
+          ]
+        }
+      },
+      "label_confidence": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    },
+    "additionalProperties": false
+  }
+}

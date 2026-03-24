@@ -1,0 +1,144 @@
+gate_id: G-EditRhythm
+stage: P3
+type: hard
+description: "剪辑节奏质检门禁"
+
+sources:
+  11-result:
+    module: "11-editing-rhythm"
+    file: "result.json"
+
+checks:
+  - id: module_ok
+    description: "剪辑节奏模块执行成功"
+    source: 11-result
+    path: "ok"
+    op: eq
+    expect: true
+
+  - id: no_overlaps
+    description: "时间线无重叠"
+    source: 11-result
+    path: "metrics.overlaps"
+    op: eq
+    expect: 0
+
+  - id: duration_deviation
+    description: "时长偏差 <= 10%"
+    source: 11-result
+    path: "metrics.duration_deviation_pct"
+    op: lte
+    expect: 10.0
+
+  - id: segments_coverage
+    description: "段落覆盖率 100%"
+    source: 11-result
+    path: "metrics.segments_coverage_pct"
+    op: gte
+    expect: 100.0
+
+  - id: max_continuous_gap
+    description: "最大连续源素材跳空 <= 90s（对白稀疏片降级，待类型分流后收紧）"
+    source: 11-result
+    path: "metrics.max_continuous_gap_sec"
+    op: lte
+    expect: 90.0
+    severity: warn
+
+  - id: max_source_gap
+    description: "全局源素材最大缺口 <= 180s（时序压缩模式允许更大间隙）"
+    source: 11-result
+    path: "metrics.max_source_gap_sec"
+    op: lte
+    expect: 180.0
+
+  - id: source_overlaps
+    description: "源素材区间不得重叠或倒序回跳"
+    source: 11-result
+    path: "metrics.source_overlaps"
+    op: eq
+    expect: 0
+
+  - id: trailing_source_gap
+    description: "尾段源素材缺口 <= 90s"
+    source: 11-result
+    path: "metrics.trailing_source_gap_sec"
+    op: lte
+    expect: 90.0
+
+  - id: leading_source_gap
+    description: "首段源素材缺口 <= 50s"
+    source: 11-result
+    path: "metrics.leading_source_gap_sec"
+    op: lte
+    expect: 50.0
+
+  - id: needs_review
+    description: "不需要人工审核"
+    source: 11-result
+    path: "metrics.needs_review"
+    op: eq
+    expect: false
+
+  - id: transition_bridge_gap
+    description: "chapter 边界桥接 gap <= 45s"
+    source: 11-result
+    path: "metrics.transition_bridge_gap_sec"
+    op: lte
+    expect: 45.0
+
+  - id: source_jump_p95
+    description: "source jump p95 <= 30s（Q11 report-only）"
+    source: 11-result
+    path: "metrics.source_jump_p95_sec"
+    op: lte
+    expect: 30.0
+    severity: warn
+
+  - id: pacing_run_length
+    description: "单一节奏连续 run-length <= 6（Q11 report-only）"
+    source: 11-result
+    path: "metrics.pacing_run_length_max"
+    op: lte
+    expect: 6
+    severity: warn
+
+  - id: ending_closure
+    description: "ending closure score >= 0.6（Q11 report-only）"
+    source: 11-result
+    path: "metrics.ending_sequence_closure_score"
+    op: gte
+    expect: 0.6
+    severity: warn
+
+  - id: narration_video_coverage
+    description: "视频时长必须覆盖全部旁白（溢出 ≤ 0.5s）"
+    source: 11-result
+    path: "metrics.narration_overflow_sec"
+    op: lte
+    expect: 0.5
+
+  - id: monotonic_override_count
+    description: "monotonic enforcement 不应有修正（有修正说明上游镜头顺序有问题）"
+    source: 11-result
+    path: "metrics.monotonic_override_count"
+    op: lte
+    expect: 0
+    severity: warn
+
+  - id: max_intra_chapter_source_jump
+    description: "章内最大源跳跃 <= 60s（过大说明镜头分布不够密）"
+    source: 11-result
+    path: "metrics.max_intra_chapter_source_jump_sec"
+    op: lte
+    expect: 60.0
+    severity: warn
+
+  # --- V0.2.3 新增 ---
+  - id: transition_override_pct
+    description: "转场全部来自上游，无自主覆盖"
+    source: 11-result
+    path: "metrics.transition_override_pct"
+    op: eq
+    expect: 0
+    severity: warn

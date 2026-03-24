@@ -1,0 +1,16 @@
+{
+  "segment_index": 0,
+  "total_segments": 6,
+  "movie_title": "The Shawshank Redemption",
+  "movie_duration_min": 142,
+  "movie_genre": "",
+  "section_type": "opening",
+  "section_description": "Hook the audience with an intriguing opening that sets the stage",
+  "segment_target_words": 200,
+  "tone": "engaging_informative",
+  "max_sentence_words": 25,
+  "cliche_blacklist": ["as we all know", "needless to say", "it goes without saying", "without further ado"],
+  "movie_outline": "The Shawshank Redemption follows Andy Dufresne, a banker wrongly convicted of murder, who befriends Red in Shawshank prison. Over two decades, Andy maintains hope, secretly tunnels through his cell wall, and ultimately escapes to freedom in Mexico.",
+  "previous_segments_summary": "",
+  "retry_feedback": ""
+}

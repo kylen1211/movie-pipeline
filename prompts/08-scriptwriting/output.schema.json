@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "08-scriptwriting-output.schema.json",
+  "title": "Single Segment LLM Output",
+  "description": "Schema constraining LLM output for a single script segment",
+  "type": "object",
+  "required": [
+    "text",
+    "word_count",
+    "emotion_label",
+    "visual_intent",
+    "shot_hint_keywords",
+    "break_points",
+    "voiceability",
+    "planned_shots",
+    "transition_hints",
+    "pacing_intent",
+    "duration_budget_sec"
+  ],
+  "properties": {
+    "text": {
+      "type": "string",
+      "minLength": 50
+    },
+    "word_count": {
+      "type": "integer",
+      "minimum": 50
+    },
+    "emotion_label": {
+      "type": "string",
+      "enum": ["tension", "joy", "sadness", "surprise", "anger", "neutral", "humor", "awe"]
+    },
+    "visual_intent": {
+      "type": "string",
+      "minLength": 10
+    },
+    "literal_required_windows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["start", "end"],
+        "properties": {
+          "start": { "type": "number", "minimum": 0 },
+          "end": { "type": "number", "minimum": 0 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "bridge_required_markers": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "closure_mode": {
+      "type": "string",
+      "enum": ["", "reflective", "hard_stop", "emotional_release", "callback"]
+    },
+    "shot_hint_keywords": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 2
+    },
+    "break_points": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "minItems": 1
+    },
+    "voiceability": {
+      "type": "object",
+      "required": ["max_sentence_words", "hard_words", "pronunciation_notes"],
+      "properties": {
+        "max_sentence_words": { "type": "integer" },
+        "hard_words": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "pronunciation_notes": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "planned_shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["sequence_id", "reason", "priority"],
+        "properties": {
+          "sequence_id": { "type": "string", "pattern": "^seq_[0-9]{3}$" },
+          "reason": { "type": "string", "minLength": 2 },
+          "priority": { "type": "string", "enum": ["must_use", "preferred", "optional"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "transition_hints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["after_shot_index", "type", "reason"],
+        "properties": {
+          "after_shot_index": { "type": "integer", "minimum": 0 },
+          "type": { "type": "string", "enum": ["cut", "dissolve", "fade_in", "fade_out"] },
+          "reason": { "type": "string", "minLength": 2 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "pacing_intent": {
+      "type": "string",
+      "minLength": 5
+    },
+    "duration_budget_sec": {
+      "type": "number",
+      "minimum": 5,
+      "maximum": 300
+    },
+    "max_source_gap_sec": {
+      "type": "number",
+      "minimum": 10,
+      "maximum": 45,
+      "description": "Maximum tolerable source-timeline gap (seconds) between consecutive shots for this segment."
+    }
+  },
+  "additionalProperties": false
+}
